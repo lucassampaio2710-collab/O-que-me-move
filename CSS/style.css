@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-image: url("/Imagens/abelhas_e_vagalumes.png");
+  background-size: 100%;
+  background-position: center top;
+  background-repeat: repeat-y;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Hexágono ---------- */
+.borda-hexagono {
+  width: clamp(120px, 15%, 260px);  /* nunca fica minúsculo nem gigante */
+  aspect-ratio: 1 / 1;
+  background-color: yellow;
+  padding: 6px;
+  display: inline-block;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.borda-hexagono img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  clip-path: inherit;
+}
+
+/* ---------- Tipografia ---------- */
+h1 {
+  font-family: "Momo Trust Display", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 4.2rem);  /* escala com a tela */
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  flex-wrap: wrap;
+  color: cornsilk;
+}
+
+h2 {
+  font-family: "Momo Trust Display", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 4vw, 3.1rem);
+  display: flex;
+  color: gray;
+  background-color: #ccee31;
+}
+
+.destaque  { margin: 0 0.25em; color: #e09a37; }
+.destaque2 { margin: 0 0.25em; color: #ccee31; }
+
+p {
+  font-family: "Momo Trust Display", sans-serif;
+  font-weight: 400;
+  color: #111111;
+  background-color: #9c8500;
+  padding: 4px 8px;
+  border-radius: 4px;
+  width: min(90%, 900px);   /* substitui margin: auto 555px */
+  margin: 0 auto;
+}
+
+
+
+/* ---------- Layout ---------- */
+.inicio,
+.abelha {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rubee {
+  height: auto;
+  width: clamp(90px, 13%, 220px);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  padding: 1rem 2rem;
+  background: rgb(17, 24, 39);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgb(204, 255, 0);
+}
+
+.logo {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav-list a {
+  color: #d1d5db;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.nav-list a:hover {
+  color: #e09a37;
+}
+
+@media (max-width: 900px) {
+  .header { padding: 0.75rem 1rem; }
+  .nav-list { gap: 1rem; }
+}
+
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-list {
+    gap: 0.75rem 1rem;
+  }
+
+  .inicio,
+  .abelha {
+    flex-direction: column;   /* imagem em cima, texto embaixo */
+    text-align: center;
+  }
+
+  .rubee { width: 40%; }
+
+  .borda-hexagono { width: 55%; }
+
+  h2 { font-size: 1.5rem; }
+}
+
+footer {
+  background-color: #e09a37; 
+  color: #fff;            
+  padding: 40px 20px;     
+  font-size: 16px;        
+  text-align: center;     
+  width: 100%;            
+}
